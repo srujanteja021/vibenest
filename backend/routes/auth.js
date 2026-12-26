@@ -5,11 +5,15 @@ const router = express.Router();
 const {
     register,
     login,
-    verifyOTP
+    verifyOTP,
+    requestPasswordReset,
+    resetPassword
 } = require("../controllers/authcontrollers");
 
 router.post("/register", register);
 router.post("/login", login);
 router.post("/verify-otp", verifyOTP);
+router.post("/forgot-password", requestPasswordReset);
+router.post("/reset-password", resetPassword);
 
 module.exports = router;
